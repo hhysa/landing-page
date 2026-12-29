@@ -1,4 +1,4 @@
-# A Landing Page build with ReactJS and Tailwind
+# A Landing Page build with ReactJS, Vite and Tailwind
 
 ## Available Scripts
 
@@ -20,3 +20,10 @@ Launches the test runner in the interactive watch mode.
 
 Builds the app for production to the `build` folder.\
 
+### `npm run preview`
+
+Serves the production build locally.
+
+### `npm run lint`
+
+Checks the code with ESLint.

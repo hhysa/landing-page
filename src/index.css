@@ -1,4 +1,179 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/outfit';
+@import 'tailwindcss';
 
+/* Colors and typography based on nuxt.com. The theme is set on <html data-theme>. */
+:root {
+  color-scheme: light;
+  --logo-brackets: #35495e;
+  --primary: #00c16a;
+  --primary-hover: #00dc82;
+  --bg: #fff;
+  --bg-muted: var(--color-neutral-50);
+  --bg-elevated: var(--color-neutral-100);
+  --line: var(--color-neutral-200);
+  --text: var(--color-neutral-700);
+  --text-muted: var(--color-neutral-500);
+  --text-highlighted: var(--color-neutral-900);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --logo-brackets: var(--color-neutral-400);
+  --primary: #00dc82;
+  --primary-hover: #75edae;
+  --bg: var(--color-neutral-950);
+  --bg-muted: var(--color-neutral-900);
+  --bg-elevated: var(--color-neutral-800);
+  --line: var(--color-neutral-800);
+  --text: var(--color-neutral-200);
+  --text-muted: var(--color-neutral-400);
+  --text-highlighted: #fff;
+}
+
+@theme static {
+  --font-sans: 'Inter Variable', 'Scheherazade New', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Outfit Variable', 'Inter Variable', 'Scheherazade New', ui-sans-serif, system-ui, sans-serif;
+  --container-page: 90rem;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-page: var(--bg);
+  --color-page-muted: var(--bg-muted);
+  --color-page-elevated: var(--bg-elevated);
+  --color-line: var(--line);
+  --color-body: var(--text);
+  --color-muted: var(--text-muted);
+  --color-highlighted: var(--text-highlighted);
+  --color-logo-brackets: var(--logo-brackets);
+}
+
+@layer base {
+  body {
+    @apply bg-page text-body font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-medium text-highlighted;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Green glow under the header: a thin highlight line over a fading band. */
+@utility hero-glow {
+  aspect-ratio: 1440 / 181;
+  min-height: 8rem;
+  width: 100%;
+  background:
+    linear-gradient(to right, transparent, var(--primary) 39.5%, transparent) top / 100% 2px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--primary) 22%, transparent), transparent);
+}
+
+/* Animations. Only for screens, and off when the visitor prefers reduced motion. */
+@utility animate-rise {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+
+@utility animate-glow {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: glow 1.4s ease-out backwards;
+    transform-origin: top;
+  }
+}
+
+@utility animate-drop {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: drop 0.18s ease-out;
+  }
+}
+
+@utility animate-turn {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: turn 0.35s ease-out;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0;
+    scale: 1 0.3;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+@keyframes turn {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition:
+      opacity 0.6s ease-out,
+      translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    &:not([data-visible]) {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+}
+
+/* Arabic. Scheherazade New runs small, so size-adjust scales it to match Inter. */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 120%;
+  src: url('@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FBC6-FBC7, U+FD3E-FD4F, U+FD90-FD91, U+FDCF, U+FDF2, U+FDFA-FDFF, U+10EC2-10EC7, U+10ED0, U+10EFA-10EFF;
+}
+
+@font-face {
+  font-family: 'Scheherazade New';
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 120%;
+  src: url('@fontsource/scheherazade-new/files/scheherazade-new-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FBC6-FBC7, U+FD3E-FD4F, U+FD90-FD91, U+FDCF, U+FDF2, U+FDFA-FDFF, U+10EC2-10EC7, U+10ED0, U+10EFA-10EFF;
+}
+
+/* Joined letters need normal spacing, and harakat need taller lines. */
+:lang(ar) {
+  letter-spacing: 0;
+
+  &:is(p, li) {
+    line-height: 1.9;
+  }
+
+  &:is(h1, h2, h3) {
+    font-weight: 700;
+    line-height: 1.75;
+  }
+}
